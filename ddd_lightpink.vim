@@ -215,17 +215,17 @@ let g:colors_name = 'ddd_pink'
 "------------------------------------------------------------------------------
 " 13. NeoVim only
 "
-" NormalNC:      Normal text in non-current windows (:sp and :vsp to see)
-" WinSeparator:  Separators between window, both vertical and horizontals
-"                (NeoVim uses WinSeparator instead of VertSplit)
-" WinBar:        Window bar of current window (:set winbar=1)
-" WinBarNC:      Window bar of inactive windows (:set winbar=1)
+" NormalNC: Normal text in non-current windows (:sp and :vsp to see)
+" WinSeparator: Separators between window, both vertical and horizontals
+"               (NeoVim uses WinSeparator instead of VertSplit)
+" WinBar: Window bar of current window (:set winbar=1)
+" WinBarNC: Window bar of inactive windows (:set winbar=1)
 "
-" Substitute:    :substitute replacement text. Test with: :%s/re/re/g
-" FloatBorder:   Border of floating windows. Test with:
+" Substitute: :substitute replacement text. Test with: :%s/re/re/g
+" FloatBorder: Border of floating windows. Test with:
 " :lua vim.api.nvim_open_win(0,true,{relative="editor",width=40,height=10,row=5,col=10,border="rounded",title=" Hello ",footer=" Footer ",title_pos="center",footer_pos="center"})
-" FloatTitle:    Title of floating windows
-" FloatFooter:   Footer of floating windows
+" FloatTitle: Title of floating windows
+" FloatFooter: Footer of floating windows
 "------------------------------------------------------------------------------
 
 " Set a default to background just in case something goes wrong.

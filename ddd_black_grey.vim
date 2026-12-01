@@ -33,7 +33,9 @@
 " SOFTWARE.
 "==============================================================================
 
-" Clear any previous highlight so that if you switch colorschemes mid-session, old highlight definitions from the previous colorscheme won't bleed through, causing inconsistent colors.
+" Clear any previous highlight so that if you switch colorschemes
+" mid-session, old highlight definitions from the previous colorscheme won't
+" bleed through, causing inconsistent colors.
 hi clear
 
 " Set the colorscheme name, so that you can load the colorscheme.
@@ -178,10 +180,10 @@ let g:colors_name = 'ddd_black_grey'
 " PmenuThumb: Scrollbar thumb in the popup menu
 " PmenuMatch: Matching characters in popup menu items
 " PmenuMatchSel: Matching characters in the selected popup menu item
-" PmenuKind: Popup menu item "kind" (added in Vim 9.1+) (use c-x c-o)
-" PmenuKindSel: Popup menu item "kind" selected (added in Vim 9.1+) (use c-x c-o)
-" PmenuExtra: Popup menu item extra info (added in Vim 9.1+) (use c-x c-o)
-" PmenuExtraSel: Popup menu item extra info selected (added in Vim 9.1+) (use c-x c-o)
+" PmenuKind: Popup menu item "kind" (Vim 9.1+) (use c-x c-o)
+" PmenuKindSel: Popup menu item "kind" selected (Vim 9.1+) (use c-x c-o)
+" PmenuExtra: Popup menu item extra info (Vim 9.1+) (use c-x c-o)
+" PmenuExtraSel: Popup menu item extra info selected (Vim 9.1+) (use c-x c-o)
 "
 " 10. Status Lines & Splits
 "
@@ -196,7 +198,7 @@ let g:colors_name = 'ddd_black_grey'
 "
 " 11. Tabs
 "
-" TabLine: Tabline at the top of the screen when using tabs. (:tabnew) (works in Vim no GVim!)
+" TabLine: Tabline at the top using tabs. (:tabnew) (works in Vim not GVim!)
 " TabLineSel: The currently active/selected tab in the tabline
 " TabLineFill: Fill area of the tabline (after the last tab label)
 " TabPanel: Tab panel sidebar (:set showtabpanel=1)
@@ -214,12 +216,14 @@ let g:colors_name = 'ddd_black_grey'
 " 13. NeoVim only
 "
 " NormalNC:      Normal text in non-current windows (:sp and :vsp to see)
-" WinSeparator:  Separators between window, both vertical and horizontals (NeoVim uses this instead of VertSplit)
+" WinSeparator:  Separators between window, both vertical and horizontals
+"                (NeoVim uses WinSeparator instead of VertSplit)
 " WinBar:        Window bar of current window (:set winbar=1)
 " WinBarNC:      Window bar of inactive windows (:set winbar=1)
 "
-" Substitute:    :substitute replacement text (do a search and replace like :%s/re/re/g)
-" FloatBorder:   Border of floating windows ( :lua vim.api.nvim_open_win(0,true,{relative="editor",width=40,height=10,row=5,col=10,border="rounded",title=" Hello ",footer=" Footer ",title_pos="center",footer_pos="center"}) )
+" Substitute:    :substitute replacement text. Test with: :%s/re/re/g
+" FloatBorder:   Border of floating windows. Test with:
+" :lua vim.api.nvim_open_win(0,true,{relative="editor",width=40,height=10,row=5,col=10,border="rounded",title=" Hello ",footer=" Footer ",title_pos="center",footer_pos="center"})
 " FloatTitle:    Title of floating windows
 " FloatFooter:   Footer of floating windows
 "------------------------------------------------------------------------------
@@ -233,32 +237,48 @@ set background=dark
 " NOTE: See ":help highlight-groups" for all the default highlight groups.
 " NOTE: You can see the current settings with the ":highlight" command.
 
-" NOTE: I override highlight groups syntax matching colors in my .vim/after/syntax/vim.vim file.
-" NOTE: I override my statusline in .vimrc to call SynStackGroup() that shows the syntax and highlight group names.
+" NOTE: I override highlight groups syntax matching colors in my
+" .vim/after/syntax/vim.vim file.
+" NOTE: I override my statusline in .vimrc to call SynStackGroup() that
+" shows the syntax and highlight group names.
 
 "------------------------------------------------------------------------------
 " Highlight Attributes Reference
 "------------------------------------------------------------------------------
 " guifg:   Foreground color for GUI Vim (HEX #rrggbb or color name)
 " guibg:   Background color for GUI Vim (HEX #rrggbb or color name)
-" gui:     Font style for GUI Vim (NONE, bold, underline, reverse, italic, standout, strikethrough, undercurl, underdouble, underdotted, underdashed) -> gvim .vim/more_colors.vim
+" gui:     Font style for GUI Vim (NONE, bold, underline, reverse, italic,
+"          standout, strikethrough, undercurl, underdouble, underdotted,
+"          underdashed) -> gvim .vim/more_colors.vim
 " guisp:   Special color for GUI Vim (used for undercurl/underline color)
-" font:    Font to use in GUI Vim (NOT RECOMMENDED: only sets global font not font per highlight group, not supported in every Vim version, font size does not seem to be controllable in my Vim -> use "set guifont" instead)
+" font:    Font to use in GUI Vim (NOT RECOMMENDED: only sets global font not
+"          font per highlight group, not supported in every Vim version, font
+"          size does not seem to be controllable in my Vim -> use
+"          "set guifont" instead)
 "          NOTE: use ":set guifont=(tab)" to cycle through the list of fonts.
 "
-" ctermfg: Foreground color for terminal Vim (color number 0-255 or name) (sometimes only 16 or 8 colors are available!)
+" ctermfg: Foreground color for terminal Vim (color number 0-255 or name)
+"          (sometimes only 16 or 8 colors are available!)
 " ctermbg: Background color for terminal Vim (color number 0-255 or name)
-" cterm:   Font style for terminal Vim (NONE, bold, underline, reverse, italic, standout, strikethrough, undercurl, underdouble, underdotted, underdashed). NOTE: it's good habit to update both cterm and gui colors even if you only use the GUI with Vim just in case you need to use non GUI Vim, so I try to keep the colors in sync.
-" ctermul: Underline/undercurl color for terminals (equivalent to guisp for cterm) (Vim 9.0+)
-" NOTE: you can use "set termguicolors" to use gui instead of cterm for Vim if that option is available
+" cterm:   Font style for terminal Vim (NONE, bold, underline, reverse,
+"          italic, standout, strikethrough, undercurl, underdouble,
+"          underdotted, underdashed). NOTE: It's good habit to update both
+"          cterm and gui colors even if you only use the GUI with Vim just in
+"          case you need to use non GUI Vim, so try to keep the colors in sync.
+" ctermul: Underline/undercurl color for terminals (equivalent to guisp for
+"          cterm) (Vim 9.0+)
+" NOTE: you can use "set termguicolors" to use gui instead of cterm for
+" Vim if that option is available
 "
-" term:    Font style for b&w terminals (NONE, bold, underline, reverse, italic, standout, strikethrough)
+" term:    Font style for b&w terminals (NONE, bold, underline, reverse,
+"          italic, standout, strikethrough)
 " termfg:  Foreground color for terminals
 " termbg:  Background color for terminals
 " start:   Terminal escape sequence to start highlight
 " stop:    Terminal escape sequence to stop highlight
 "
-" blend:   (NeoVim only) Transparency/blending value (0 fully opaque -> 100 fully transparent)
+" blend:   (NeoVim only) Transparency/blending value (0 fully opaque -> 100
+"          fully transparent)
 "------------------------------------------------------------------------------
 
 hi Normal            cterm=NONE gui=NONE ctermfg=250  guifg=grey80      ctermbg=16   guibg=black      guisp=NONE

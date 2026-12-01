@@ -33,17 +33,19 @@
 " SOFTWARE.
 "==============================================================================
 
-" 1) Clear any previous highlight so that if you switch colorschemes mid-session, old highlight definitions from the previous colorscheme won't bleed through, causing inconsistent colors.
+" Clear any previous highlight so that if you switch colorschemes
+" mid-session, old highlight definitions from the previous colorscheme won't
+" bleed through, causing inconsistent colors.
 hi clear
 
-" 2) Set the colorscheme name, so that you can load the colorscheme.
+" Set the colorscheme name, so that you can load the colorscheme.
 let g:colors_name = 'ddd_black'
 
 " NOTE: If you change the colors here, you change them in all files for all
 "       relevant groups.
 
 "------------------------------------------------------------------------------
-" 21) List of Vim default highlight groups and what they match.
+" List of Vim default highlight groups and what they match.
 "------------------------------------------------------------------------------
 "
 " 1. Default Display
@@ -178,10 +180,10 @@ let g:colors_name = 'ddd_black'
 " PmenuThumb: Scrollbar thumb in the popup menu
 " PmenuMatch: Matching characters in popup menu items
 " PmenuMatchSel: Matching characters in the selected popup menu item
-" PmenuKind: Popup menu item "kind" (added in Vim 9.1+) (use c-x c-o)
-" PmenuKindSel: Popup menu item "kind" selected (added in Vim 9.1+) (use c-x c-o)
-" PmenuExtra: Popup menu item extra info (added in Vim 9.1+) (use c-x c-o)
-" PmenuExtraSel: Popup menu item extra info selected (added in Vim 9.1+) (use c-x c-o)
+" PmenuKind: Popup menu item "kind" (Vim 9.1+) (use c-x c-o)
+" PmenuKindSel: Popup menu item "kind" selected (Vim 9.1+) (use c-x c-o)
+" PmenuExtra: Popup menu item extra info (Vim 9.1+) (use c-x c-o)
+" PmenuExtraSel: Popup menu item extra info selected (Vim 9.1+) (use c-x c-o)
 "
 " 10. Status Lines & Splits
 "
@@ -196,7 +198,7 @@ let g:colors_name = 'ddd_black'
 "
 " 11. Tabs
 "
-" TabLine: Tabline at the top of the screen when using tabs. (:tabnew) (works in Vim no GVim!)
+" TabLine: Tabline at the top using tabs. (:tabnew) (works in Vim not GVim!)
 " TabLineSel: The currently active/selected tab in the tabline
 " TabLineFill: Fill area of the tabline (after the last tab label)
 " TabPanel: Tab panel sidebar (:set showtabpanel=1)
@@ -214,51 +216,69 @@ let g:colors_name = 'ddd_black'
 " 13. NeoVim only
 "
 " NormalNC:      Normal text in non-current windows (:sp and :vsp to see)
-" WinSeparator:  Separators between window, both vertical and horizontals (NeoVim uses this instead of VertSplit)
+" WinSeparator:  Separators between window, both vertical and horizontals
+"                (NeoVim uses WinSeparator instead of VertSplit)
 " WinBar:        Window bar of current window (:set winbar=1)
 " WinBarNC:      Window bar of inactive windows (:set winbar=1)
 "
-" Substitute:    :substitute replacement text (do a search and replace like :%s/re/re/g)
-" FloatBorder:   Border of floating windows ( :lua vim.api.nvim_open_win(0,true,{relative="editor",width=40,height=10,row=5,col=10,border="rounded",title=" Hello ",footer=" Footer ",title_pos="center",footer_pos="center"}) )
+" Substitute:    :substitute replacement text. Test with: :%s/re/re/g
+" FloatBorder:   Border of floating windows. Test with:
+" :lua vim.api.nvim_open_win(0,true,{relative="editor",width=40,height=10,row=5,col=10,border="rounded",title=" Hello ",footer=" Footer ",title_pos="center",footer_pos="center"})
 " FloatTitle:    Title of floating windows
 " FloatFooter:   Footer of floating windows
 "------------------------------------------------------------------------------
 
-" 3) Set a default to background just in case something goes wrong.
+" Set a default to background just in case something goes wrong.
 set background=dark
 
-" NOTE: 4) You can find a list of vim's colorschemes in $VIMRUNTIME/colors/
+" NOTE: You can find a list of vim's colorschemes in $VIMRUNTIME/colors/
 " Vim default groups
 "------------------------------------------------------------------------------
-" NOTE: 5) See ":help highlight-groups" for all the default highlight groups.
-" NOTE: 6) You can see the current settings with the ":highlight" command.
+" NOTE: See ":help highlight-groups" for all the default highlight groups.
+" NOTE: You can see the current settings with the ":highlight" command.
 
-" NOTE: 7) I override highlight groups syntax matching colors in my .vim/after/syntax/vim.vim file.
-" NOTE: 8) I override my statusline in .vimrc to call SynStackGroup() that shows the syntax and highlight group names.
+" NOTE: I override highlight groups syntax matching colors in my
+" .vim/after/syntax/vim.vim file.
+" NOTE: I override my statusline in .vimrc to call SynStackGroup() that
+" shows the syntax and highlight group names.
 
 "------------------------------------------------------------------------------
-" 9) Highlight Attributes Reference
+" Highlight Attributes Reference
 "------------------------------------------------------------------------------
 " guifg:   Foreground color for GUI Vim (HEX #rrggbb or color name)
 " guibg:   Background color for GUI Vim (HEX #rrggbb or color name)
-" gui:     Font style for GUI Vim (NONE, bold, underline, reverse, italic, standout, strikethrough, undercurl, underdouble, underdotted, underdashed) -> 10) gvim .vim/more_colors.vim
+" gui:     Font style for GUI Vim (NONE, bold, underline, reverse, italic,
+"          standout, strikethrough, undercurl, underdouble, underdotted,
+"          underdashed) -> gvim .vim/more_colors.vim
 " guisp:   Special color for GUI Vim (used for undercurl/underline color)
-" font:    Font to use in GUI Vim (NOT RECOMMENDED: only sets global font not font per highlight group, not supported in every Vim version, font size does not seem to be controllable in my Vim -> 11) use "set guifont" instead)
-"          NOTE: 12) use ":set guifont=(tab)" to cycle through the list of fonts.
+" font:    Font to use in GUI Vim (NOT RECOMMENDED: only sets global font not
+"          font per highlight group, not supported in every Vim version, font
+"          size does not seem to be controllable in my Vim -> use
+"          "set guifont" instead)
+"          NOTE: use ":set guifont=(tab)" to cycle through the list of fonts.
 "
-" ctermfg: Foreground color for terminal Vim (color number 0-255 or name) (sometimes only 16 or 8 colors are available!)
+" ctermfg: Foreground color for terminal Vim (color number 0-255 or name)
+"          (sometimes only 16 or 8 colors are available!)
 " ctermbg: Background color for terminal Vim (color number 0-255 or name)
-" cterm:   Font style for terminal Vim (NONE, bold, underline, reverse, italic, standout, strikethrough, undercurl, underdouble, underdotted, underdashed). NOTE: it's good habit to update both cterm and gui colors even if you only use the GUI with Vim just in case you need to use non GUI Vim, so I try to keep the colors in sync.
-" ctermul: Underline/undercurl color for terminals (equivalent to guisp for cterm) (Vim 9.0+)
-" NOTE: 13) you can use "set termguicolors" to use gui instead of cterm for Vim if that option is available
+" cterm:   Font style for terminal Vim (NONE, bold, underline, reverse,
+"          italic, standout, strikethrough, undercurl, underdouble,
+"          underdotted, underdashed). NOTE: It's good habit to update both
+"          cterm and gui colors even if you only use the GUI with Vim just in
+"          case you need to use non GUI Vim, so try to keep the colors in sync.
+" ctermul: Underline/undercurl color for terminals (equivalent to guisp for
+"          cterm) (Vim 9.0+)
+" NOTE: you can use "set termguicolors" to use gui instead of cterm for
+" Vim if that option is available
 "
-" term:    Font style for b&w terminals (NONE, bold, underline, reverse, italic, standout, strikethrough)
+" term:    Font style for b&w terminals (NONE, bold, underline, reverse,
+"          italic, standout, strikethrough)
 " termfg:  Foreground color for terminals
 " termbg:  Background color for terminals
 " start:   Terminal escape sequence to start highlight
 " stop:    Terminal escape sequence to stop highlight
 "
-" blend:   (NeoVim only) Transparency/blending value (0 fully opaque -> 100 fully transparent)
+" blend:   (NeoVim only) Transparency/blending value (0 fully opaque -> 100
+"          fully transparent)
 "------------------------------------------------------------------------------
 
 hi Normal            cterm=NONE gui=NONE ctermfg=250  guifg=grey80      ctermbg=16   guibg=black      guisp=NONE
@@ -267,26 +287,8 @@ hi LineNr            cterm=NONE gui=NONE ctermfg=238  guifg=grey30      ctermbg=
 hi! link LineNrAbove       LineNr
 hi! link LineNrBelow       LineNr
 
-" 14) color names may be different in different editors/OS
-" 15) Try to keep cterm colors in sync with gui colors.
-" hi Normal            cterm=NONE gui=NONE ctermfg=250  guifg=grey80      ctermbg=16   guibg=black      guisp=NONE font=Courier_New_Regular_15
-" 16) if you don't set NONE and keep it blank instead, it will reuse values/colors from the previously loaded colorscheme or the default colorscheme which gets loaded first by default before the colorscheme you loaded even if you did nto explicitly load the default colorscheme.
-" 17) The "!" in "hi!" means force/override - it clears any existing definition of that highlight group before applying the new one.
-
-" 18) When selecting colors, I use .vim/colors/all_colors.vim to help me pick colors.
-"     the all_colors.vim file needs to source itself, and I do that automatically in my vim.vim file
-" 19) To look up the hex of a specific highlight group use:
-" :echo synIDattr(synIDtrans(hlID("Comment")), "fg#")
-" 20) You can find a complete list of hex values for each color name in:
-" :sp $VIMRUNTIME/colors/lists/default.vim
-" or in
-" :sp $VIMRUNTIME/rgb.txt
-" or for NeoVim in:
-" https://github.com/neovim/neovim/blob/master/src/nvim/highlight_group.c
-
 hi Statement         cterm=bold gui=bold ctermfg=184  guifg=yellow      ctermbg=NONE guibg=NONE       guisp=NONE
 hi Keyword           cterm=bold gui=bold ctermfg=184  guifg=yellow      ctermbg=NONE guibg=NONE       guisp=NONE
-" hi Type              cterm=bold gui=bold ctermfg=46   guifg=green      ctermbg=NONE guibg=NONE       guisp=NONE
 hi Type              cterm=bold gui=bold ctermfg=46   guifg=green1      ctermbg=NONE guibg=NONE       guisp=NONE
 hi Identifier        cterm=NONE gui=NONE ctermfg=46   guifg=green1      ctermbg=NONE guibg=NONE       guisp=NONE
 hi Character         cterm=NONE gui=NONE ctermfg=34   guifg=green3      ctermbg=NONE guibg=NONE       guisp=NONE
